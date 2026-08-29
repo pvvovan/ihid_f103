@@ -12,7 +12,7 @@
  *
  * The other group is different in kind. Core id, the inter-core IPI, the kernel spinlock, the
  * tick timer, TrustZone banking and the tickless sleep hooks are all facts about the SoC, so a
- * SoC package under kernel/soc/ supplies them (see doc/soc.md). A target with no package copies
+ * SoC package under soc/ supplies them (see doc/soc.md). A target with no package copies
  * template/soc_cb.c into the application instead and fills it in by hand.
  *
  * Do NOT define that second group here as well. The kernel ships no default for it, so the
@@ -100,6 +100,11 @@ OS_WEAK void os_assert_failed_cb(const char *file, uint32_t line)
  *
  * The usual fix is a bigger stack for that task (OS_TASK_DEFINE's second argument), or less on
  * it - large locals and printf-family calls are the common culprits.
+ *
+ * task_name is NULL in a build with OS_CONFIG_TASK_NAME_ENABLE at 0, which drops the names
+ * altogether; the overflow is still detected and reported, it just cannot say whose it was.
+ *
+ * @param[in] task_name  Name of the task that overran, or NULL when the build carries no names.
  */
 OS_WEAK void os_stack_overflow_cb(const char *task_name)
 {
@@ -110,7 +115,7 @@ OS_WEAK void os_stack_overflow_cb(const char *task_name)
 #endif /* OS_CONFIG_STACK_CHECK_ENABLE */
 
 /* The self-test build owns this one. The suite has to see what the kernel actually emitted in
- * order to test the log at all, so ahura_kernel/test/os_test.c defines os_log_output_cb itself
+ * order to test the log at all, so AhuraRTOS/test/os_test.c defines os_log_output_cb itself
  * and captures into a buffer it can search. Two definitions would be a duplicate-symbol link
  * error, so the application's steps aside for that build - which is also why this guard tests
  * OS_CONFIG_TEST_ENABLE while every other block here tests only its own feature switch.
