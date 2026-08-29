@@ -32,7 +32,8 @@
         },
         {
             "name": "Release",
-            "configurePreset": "Release"
+            "configurePreset": "Release",
+            "jobs": 0
         }
     ]
 }
