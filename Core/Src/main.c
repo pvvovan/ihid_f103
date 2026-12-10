@@ -34,7 +34,7 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
-#define HID_BUF_SIZE  4
+
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -90,19 +90,7 @@ int main(void)
   MX_GPIO_Init();
   MX_USB_DEVICE_Init();
   /* USER CODE BEGIN 2 */
-  const int8_t x = 50;
-  const int8_t y = 50;
-  uint8_t hid_buffer[][HID_BUF_SIZE] = {
-    { 0, 0, y, 0 },
-    { 0, 0, -y, 0 },
-    { 0, x, 0, 0 },
-    { 0, -x, 0, 0 },
-    { 0, 0, -y, 0 },
-    { 0, 0, y, 0 },
-    { 0, -x, 0, 0 },
-    { 0, x, 0, 0 }
-  };
-  uint8_t i = 0;
+
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -111,14 +99,6 @@ int main(void)
   os_start();                /* never returns */
   while (1)
   {
-    HAL_Delay(500);
-    HAL_GPIO_TogglePin(GPIOC, GPIO_PIN_13);
-
-    // format: [7..3]  [2..0]       [7..0]         [7..0]        [7..0]
-    //         Empty  Buttons   X-axis(signed) Y axis(signed) Wheel(signed)
-    USBD_HID_SendReport(&hUsbDeviceFS,
-                        &hid_buffer[++i % (sizeof(hid_buffer) / HID_BUF_SIZE)][0],
-                        HID_BUF_SIZE);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */

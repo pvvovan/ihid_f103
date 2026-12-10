@@ -6,8 +6,8 @@
 
 void os_main(void)
 {
-    const int8_t x = 50;
-    const int8_t y = 50;
+    const int8_t x = 1;
+    const int8_t y = 1;
     uint8_t hid_buffer[][HID_BUF_SIZE] = {
         { 0, 0, y, 0 },
         { 0, 0, -y, 0 },
